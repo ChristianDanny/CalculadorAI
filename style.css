@@ -1,0 +1,182 @@
+:root {
+    --bg-color: #0f172a;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.7);
+    --btn-bg: rgba(255, 255, 255, 0.05);
+    --btn-hover: rgba(255, 255, 255, 0.15);
+    --primary-accent: #3b82f6; /* Blue */
+    --operator-color: #f59e0b; /* Amber */
+    --delete-color: #ef4444; /* Red */
+    --clear-color: #06b6d4; /* Cyan */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Dynamic Background Blobs */
+.background-blobs {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.background-blobs::before,
+.background-blobs::after {
+    content: '';
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.4;
+    animation: blob-bounce 10s infinite alternate ease-in-out;
+}
+
+.background-blobs::before {
+    background: var(--primary-accent);
+    top: -100px;
+    left: -100px;
+}
+
+.background-blobs::after {
+    background: var(--operator-color);
+    bottom: -100px;
+    right: -100px;
+    animation-delay: -5s;
+}
+
+@keyframes blob-bounce {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(50px, 50px) scale(1.2); }
+}
+
+.calculator-container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    width: 100%;
+    max-width: 350px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.display {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-around;
+    height: 120px;
+    word-break: break-all;
+    word-wrap: break-word;
+}
+
+.previous-operand {
+    color: var(--text-secondary);
+    font-size: 1.2rem;
+    min-height: 1.5rem;
+}
+
+.current-operand {
+    color: var(--text-primary);
+    font-size: 2.5rem;
+    font-weight: 600;
+}
+
+.buttons-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px; /* Gap for grid lines logic if needed, or just 0 with padding */
+    padding: 0;
+}
+
+.btn {
+    cursor: pointer;
+    background: var(--btn-bg);
+    border: none;
+    outline: none;
+    padding: 20px;
+    font-size: 1.25rem;
+    color: var(--text-primary);
+    transition: all 0.2s ease;
+    border: 1px solid var(--glass-border); /* Subtle borders */
+    margin: -1px; /* Overlap borders */
+}
+
+.btn:hover {
+    background: var(--btn-hover);
+}
+
+.btn:active {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(0.98);
+}
+
+.span-2 {
+    grid-column: span 2;
+}
+
+.operator {
+    color: var(--operator-color);
+    font-weight: 600;
+}
+
+.btn[data-action="clear"] {
+    color: var(--clear-color);
+}
+
+.btn[data-action="delete"] {
+    color: var(--delete-color);
+}
+
+.btn[data-action="calculate"] {
+    background: var(--primary-accent); /* Distinct background for equals */
+    color: white;
+}
+
+.btn[data-action="calculate"]:hover {
+    background: #2563eb;
+}
+
+/* Responsive adjustments */
+@media (max-width: 400px) {
+    .calculator-container {
+        width: 100%;
+        height: 100vh;
+        border-radius: 0;
+        max-width: none;
+    }
+    
+    .display {
+        flex-grow: 1;
+    }
+    
+    .buttons-grid {
+        flex-grow: 2;
+    }
+}
